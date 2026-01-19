@@ -1,0 +1,25 @@
+{
+  "name": "webserver",
+  "version": "0.1.0",
+  "description": "aplicación para crear servidores web en nodejs",
+  "keywords": [
+    "node",
+    "javascript",
+    "express"
+  ],
+  "homepage": "https://github.com/BetoSalas2015/Node-Webserver-2026#readme",
+  "bugs": {
+    "url": "https://github.com/BetoSalas2015/Node-Webserver-2026/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BetoSalas2015/Node-Webserver-2026.git"
+  },
+  "license": "ISC",
+  "author": "Roberto Salazar Márquez",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "node app.js"
+  }
+}
