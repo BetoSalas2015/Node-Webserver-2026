@@ -1,17 +1,30 @@
-import http from 'http'
+import express from 'express';
+import path from 'node:path'
+import { fileURLToPath } from 'node:url';
 
-http.createServer( (request, response) => {
-    response.setHeader('Content-Disposition', 'attachment; filename="nombres.csv"');
-    response.writeHead(200, { 'Content-type': 'application/csv'});
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-    response.write('id, nombre\n')
-    response.write('1, Raul\n')
-    response.write('2, José\n')
-    response.write('3, Esteban\n')
-    response.write('4, Edmundo\n')
-    response.write('5, Jimena\n')
-    response.end();
+const app = express();
+const port = 8080;
 
-}).listen(8080);
+app.use(express.static('public'))
 
-console.log('Estamos escuchando el puerto: ', 8080);
+app.get('/index', (request, response) => {
+    response.sendFile(path.resolve(__dirname + '/public/index.html'))
+});
+app.get('/elements', (request, response) => {
+    response.sendFile(path.resolve(__dirname + '/public/elements.html'))
+});
+app.get('/generic', (request, response) => {
+    response.sendFile(path.resolve(__dirname + '/public/generic.html'))
+});
+
+app.get(/.*/, (request, response) => {
+    response.sendFile(path.resolve(__dirname, '/public/404.html'));
+});
+
+app.listen(port, () => {
+    console.log(`Escuchando el puerto http://localhost:${port}`);
+    
+});

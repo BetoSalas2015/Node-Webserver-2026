@@ -1,6 +1,6 @@
 {
   "name": "webserver",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "aplicación para crear servidores web en nodejs",
   "keywords": [
     "node",
@@ -21,5 +21,8 @@
   "main": "app.js",
   "scripts": {
     "test": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
   }
 }
